@@ -1,0 +1,82 @@
+[
+  {
+    "id": "DEM-01",
+    "channel": "Email contact@acme-quinca.fr",
+    "sender": "achats@ets-moreau-indus.fr (Ets Moreau Industrie)",
+    "receivedAt": "2026-11-23 08:12",
+    "text": "Bonjour, merci de nous faire une offre pour : 20 boîtes vis CHC M8x30 inox A2, 10 bt écrous M8 inox, 10 bt rondelles M8 inox. Livraison sous 5 jours svp. Cordialement, Service achats",
+    "attachment": null
+  },
+  {
+    "id": "DEM-02",
+    "channel": "WhatsApp — Hery Rakoto (COM-01)",
+    "sender": "+33 6 xx xx xx 41 (Charpentes Lambert)",
+    "receivedAt": "2026-11-23 07:03",
+    "text": "salut hery comme la derniere fois les vis bardage mais 8 boites cette fois. tu me fais le prix ? c pour jeudi",
+    "attachment": null
+  },
+  {
+    "id": "DEM-03",
+    "channel": "WhatsApp — Marc Lefèvre (DIR)",
+    "sender": "Bâtir Rhône SAS — conducteur de travaux",
+    "receivedAt": "2026-11-23 09:40",
+    "text": "[Note vocale transcrite] Marc c'est Didier de Bâtir Rhône, il me faudrait de la résine pour scellement de tiges filetées dans du béton fissuré, une trentaine de cartouches, et les tiges en 12 qui vont avec, je sais pas combien il en faut, on fait 60 scellements, longueur 20 cm à peu près. Tu me rappelles ?",
+    "attachment": null
+  },
+  {
+    "id": "DEM-04",
+    "channel": "SMS — Karim Benali (COM-03)",
+    "sender": "06 xx xx xx 18 (numéro inconnu)",
+    "receivedAt": "2026-11-23 10:05",
+    "text": "Bjr c'est pour un devis de chevilles + vis pour fixer des rails placo, 500 pièces env. Je suis nouveau client, artisan à Vénissieux. Merci",
+    "attachment": null
+  },
+  {
+    "id": "DEM-05",
+    "channel": "Email direct — Sophie Morel (COM-02)",
+    "sender": "Chaudronnerie Mercier",
+    "receivedAt": "2026-11-23 10:30",
+    "text": "Sophie, voir photo jointe, il me faut la même chose en 200 pièces, en inox cette fois. Merci de me donner aussi le délai.",
+    "attachment": "Photo d'une étiquette de boîte : « DIN 933 M10x40 8.8 ZB – 50 pcs »"
+  },
+  {
+    "id": "DEM-06",
+    "channel": "Email contact@acme-quinca.fr",
+    "sender": "Mairie de Saint-Priest (fictive) — services techniques",
+    "receivedAt": "2026-11-23 11:02",
+    "text": "Dans le cadre de notre marché, merci de chiffrer : 12 cylindres européens 30x30, 6 cadenas laiton 40mm, 40 colliers inox. Le devis doit mentionner le délai et être valable 60 jours. Pièce jointe : bon de demande n°2026-118.",
+    "attachment": "PDF « Bon de demande 2026-118 » (reprend les mêmes lignes)"
+  },
+  {
+    "id": "DEM-07",
+    "channel": "WhatsApp — Sophie Morel (COM-02)",
+    "sender": "Maintenance Indus Bonnet",
+    "receivedAt": "2026-11-23 13:15",
+    "text": "Hello Sophie, besoin urgent forets métal 6 et 8 (2 boites chaque) + disques inox 125. Chez Distrifix ils me font les disques 20% moins cher, tu peux t'aligner ?",
+    "attachment": null
+  },
+  {
+    "id": "DEM-08",
+    "channel": "Email contact@acme-quinca.fr",
+    "sender": "Atelier Garnier",
+    "receivedAt": "2026-11-23 14:48",
+    "text": "Bonjour, je voudrais des vis pour du bois, des grandes, pour une terrasse. Il m'en faut beaucoup. Pouvez-vous me conseiller et me faire un prix ?",
+    "attachment": null
+  },
+  {
+    "id": "DEM-09",
+    "channel": "Email direct — Julie Fontaine (COM-04)",
+    "sender": "Bardage Concept",
+    "receivedAt": "2026-11-23 15:20",
+    "text": "Julie, pour le chantier Gerland : 30 bt autoforeuses 5,5x38 + 15 bt 6,3x25, 50 cartouches MS polymère gris. Même tarif que d'habitude stp. Liste jointe en Excel.",
+    "attachment": "Excel joint : 3 lignes, mêmes produits"
+  },
+  {
+    "id": "DEM-10",
+    "channel": "SMS — Thomas Girard (COM-05)",
+    "sender": "Lycée pro. Ampère (fictif)",
+    "receivedAt": "2026-11-23 16:40",
+    "text": "Bonjour M. Girard, pour l'atelier : vis tête hexa M12 x 60 et M12 x 80, écrous et rondelles assortis, 5 boîtes de chaque, + 10 tiges filetées M12 de 1 m. Faut-il passer par un bon de commande ?",
+    "attachment": null
+  }
+]

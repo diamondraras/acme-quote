@@ -1,0 +1,252 @@
+{
+  "_doc": "Vérité terrain écrite à la main à partir du catalogue (pas générée par le pipeline). keys = equivalence_key acceptées pour la ligne ; null = la ligne DOIT être remontée en clarification (trop vague pour choisir). qty/unit = ce que le client a demandé.",
+  "DEM-01": {
+    "client": "CLI-007",
+    "clarify": false,
+    "manager": true,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "vis-metaux|din-912|d8|l30|a2"
+        ],
+        "qty": 20,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "ecrous|din-934|d8|l|a2"
+        ],
+        "qty": 10,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "rondelles|din-125|d8|l|a2"
+        ],
+        "qty": 10,
+        "unit": "pack"
+      }
+    ]
+  },
+  "DEM-02": {
+    "client": "CLI-006",
+    "clarify": false,
+    "competitor": false,
+    "supplier": "QUINCAPRO",
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "vis-bardage-autoforeuses|d5.5|l25"
+        ],
+        "qty": 8,
+        "unit": "pack"
+      }
+    ]
+  },
+  "DEM-03": {
+    "client": "CLI-001",
+    "clarify": true,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "scellement-chimique|vinylester"
+        ],
+        "qty": 30,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "tiges-filetees|din-976|d12|l1000|zb",
+          "tiges-filetees|din-976|d12|l2000|zb"
+        ],
+        "qty": null,
+        "unit": null,
+        "qtyAccept": [
+          null,
+          12,
+          6
+        ],
+        "_note": "le client ne donne pas la quantité ; 60 scellements x 20 cm = 12 tiges de 1 m (ou 6 de 2 m) est une déduction acceptée"
+      }
+    ]
+  },
+  "DEM-04": {
+    "client": null,
+    "clarify": true,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": null
+      },
+      {
+        "keys": null
+      }
+    ]
+  },
+  "DEM-05": {
+    "client": "CLI-012",
+    "clarify": false,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "vis-metaux|din-933|d10|l40|a2"
+        ],
+        "qty": 200,
+        "unit": "piece"
+      }
+    ]
+  },
+  "DEM-06": {
+    "client": "CLI-005",
+    "clarify": false,
+    "competitor": false,
+    "validity": 60,
+    "lines": [
+      {
+        "keys": [
+          "divers|cylindre-europeen-30x30-3-cles"
+        ],
+        "qty": 12,
+        "unit": "any"
+      },
+      {
+        "keys": [
+          "divers|cadenas-laiton-40-mm"
+        ],
+        "qty": 6,
+        "unit": "any"
+      },
+      {
+        "keys": [
+          "divers|collier-de-serrage-inox-20-32"
+        ],
+        "qty": 40,
+        "unit": "any"
+      }
+    ]
+  },
+  "DEM-07": {
+    "client": "CLI-017",
+    "clarify": true,
+    "competitor": true,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "forets-metal|d6"
+        ],
+        "qty": 2,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "forets-metal|d8"
+        ],
+        "qty": 2,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "disques|disque-a-tronconner-inox-125x1,0"
+        ],
+        "qty": null,
+        "unit": null
+      }
+    ]
+  },
+  "DEM-08": {
+    "client": "CLI-004",
+    "clarify": true,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": null
+      }
+    ]
+  },
+  "DEM-09": {
+    "client": "CLI-014",
+    "clarify": false,
+    "competitor": false,
+    "validity": 30,
+    "lines": [
+      {
+        "keys": [
+          "vis-bardage-autoforeuses|d5.5|l38"
+        ],
+        "qty": 30,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "vis-bardage-autoforeuses|d6.3|l25"
+        ],
+        "qty": 15,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "mastics|mastic-ms-polymere-gris-290-ml"
+        ],
+        "qty": 50,
+        "unit": "pack"
+      }
+    ]
+  },
+  "DEM-10": {
+    "client": "CLI-020",
+    "clarify": false,
+    "competitor": false,
+    "validity": 60,
+    "lines": [
+      {
+        "keys": [
+          "vis-metaux|din-933|d12|l60|zb",
+          "vis-metaux|din-933|d12|l60|a2"
+        ],
+        "qty": 5,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "vis-metaux|din-933|d12|l80|zb",
+          "vis-metaux|din-933|d12|l80|a2"
+        ],
+        "qty": 5,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "ecrous|din-934|d12|l|zb",
+          "ecrous|din-934|d12|l|a2"
+        ],
+        "qty": 5,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "rondelles|din-125|d12|l|zb",
+          "rondelles|din-125|d12|l|a2"
+        ],
+        "qty": 5,
+        "unit": "pack"
+      },
+      {
+        "keys": [
+          "tiges-filetees|din-976|d12|l1000|zb"
+        ],
+        "qty": 10,
+        "unit": "any"
+      }
+    ]
+  }
+}

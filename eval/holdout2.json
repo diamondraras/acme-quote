@@ -1,0 +1,30 @@
+{
+  "_doc": "2e jeu de contrôle, écrit après les corrections issues du 1er jeu et AVANT de les exécuter. Jamais utilisé pour ajuster le code.",
+  "requests": [
+    { "id": "H2-01", "channel": "WhatsApp — Sophie Morel (COM-02)", "sender": "Ets Moreau Industrie", "receivedAt": "2026-11-25 08:00", "attachment": null,
+      "text": "Bonjour Sophie, il nous faut 15 boîtes de vis CHC M6x20 inox et 15 bt de rondelles M6 inox, pas d'urgence." },
+    { "id": "H2-02", "channel": "Email contact@acme-quinca.fr", "sender": "Plomberie Blanc & Fils", "receivedAt": "2026-11-25 08:10", "attachment": null,
+      "text": "Bonjour, je souhaiterais 4 cartouches de résine polyester et 10 tiges filetées M10 de 2 mètres. Cordialement" },
+    { "id": "H2-03", "channel": "SMS — Karim Benali (COM-03)", "sender": "Électricité Chevalier", "receivedAt": "2026-11-25 08:20", "attachment": null,
+      "text": "Karim il me faut 3 forets SDS béton de 6 et 3 de 8 pour demain stp" },
+    { "id": "H2-04", "channel": "Email direct — Hery Rakoto (COM-01)", "sender": "Bâtir Rhône SAS", "receivedAt": "2026-11-25 08:30", "attachment": null,
+      "text": "Hery, merci de chiffrer 60 boîtes de vis tête hexa M8x40 zinguées et 60 bt d'écrous M8 zingués. Gros chantier, fais au mieux sur le prix." },
+    { "id": "H2-05", "channel": "WhatsApp — Marc Lefèvre (DIR)", "sender": "+33 6 xx xx xx 03 (numéro inconnu)", "receivedAt": "2026-11-25 08:40", "attachment": null,
+      "text": "Bonjour, j'ai besoin de quincaillerie pour une porte, vous faites des prix aux particuliers ?" },
+    { "id": "H2-06", "channel": "Email contact@acme-quinca.fr", "sender": "Syndicat des Eaux du Val (fictif)", "receivedAt": "2026-11-25 08:50", "attachment": null,
+      "text": "Bonjour, merci de nous adresser un devis pour 25 colliers de serrage inox 20-32 et 4 cadenas laiton 40 mm. Réf. marché 2026-07." }
+  ],
+  "gold": {
+    "H2-01": { "client": "CLI-007", "clarify": false, "competitor": false, "validity": 30,
+      "lines": [ { "keys": ["vis-metaux|din-912|d6|l20|a2"], "qty": 15, "unit": "pack" }, { "keys": ["rondelles|din-125|d6|l|a2"], "qty": 15, "unit": "pack" } ] },
+    "H2-02": { "client": "CLI-013", "clarify": false, "competitor": false, "validity": 30,
+      "lines": [ { "keys": ["scellement-chimique|polyester"], "qty": 4, "unit": "pack" }, { "keys": ["tiges-filetees|din-976|d10|l2000|zb"], "qty": 10, "unit": "any" } ] },
+    "H2-03": { "client": "CLI-016", "clarify": false, "competitor": false, "validity": 30,
+      "lines": [ { "keys": ["forets-beton|d6"], "qty": 3, "unit": "any" }, { "keys": ["forets-beton|d8"], "qty": 3, "unit": "any" } ] },
+    "H2-04": { "client": "CLI-001", "clarify": false, "manager": true, "competitor": false, "validity": 30,
+      "lines": [ { "keys": ["vis-metaux|din-933|d8|l40|zb"], "qty": 60, "unit": "pack" }, { "keys": ["ecrous|din-934|d8|l|zb"], "qty": 60, "unit": "pack" } ] },
+    "H2-05": { "client": null, "clarify": true, "competitor": false, "validity": 30, "lines": [ { "keys": null } ] },
+    "H2-06": { "client": "CLI-015", "clarify": false, "competitor": false, "validity": 60,
+      "lines": [ { "keys": ["divers|collier-de-serrage-inox-20-32"], "qty": 25, "unit": "any" }, { "keys": ["divers|cadenas-laiton-40-mm"], "qty": 4, "unit": "any" } ] }
+  }
+}

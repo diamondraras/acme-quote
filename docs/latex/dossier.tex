@@ -1,0 +1,456 @@
+% =====================================================================
+%  Dossier de réponse — Cas pratique Cadens : Acme Quincaillerie
+%  Compilation : xelatex dossier.tex (deux passes)
+%  Style calqué sur la page Notion du sujet : icône, grand titre,
+%  intertitres, encadrés gris, encre #37352F.
+% =====================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Lato}[BoldFont = Lato Bold, ItalicFont = Lato Italic, FontFace = {sb}{n}{Lato Semibold}]
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+
+\usepackage[a4paper, top=20mm, bottom=20mm, left=22mm, right=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{svg.path, positioning, arrows.meta, fit, backgrounds, calc, shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx, booktabs, array, colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+% ---------------------------------------------------------------- couleurs Notion
+\definecolor{ink}{HTML}{37352F}
+\definecolor{gray}{HTML}{787774}
+\definecolor{lightgray}{HTML}{9B9A97}
+\definecolor{callout}{HTML}{F1F1EF}
+\definecolor{rule}{HTML}{E9E9E7}
+\definecolor{thead}{HTML}{F7F6F3}
+\definecolor{link}{HTML}{2383E2}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{okgreen}{HTML}{448361}
+\definecolor{brownbg}{HTML}{F4EEEE}
+\definecolor{bluebg}{HTML}{E7F3F8}
+\definecolor{yellowbg}{HTML}{FBF3DB}
+
+\color{ink}
+\hypersetup{colorlinks=true, linkcolor=ink, urlcolor=link, pdftitle={Cas pratique Cadens : Acme Quincaillerie — dossier de réponse}, pdfauthor={Diamondra}}
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{5pt}
+\linespread{1.18}
+
+% ---------------------------------------------------------------- intertitres façon Notion
+\titleformat{\section}{\fontsize{16}{20}\selectfont\fontseries{sb}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titleformat{\subsection}{\fontsize{12.5}{16}\selectfont\fontseries{sb}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\titleformat{\subsubsection}{\normalsize\fontseries{sb}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
+
+\setlist[itemize]{leftmargin=14pt, itemsep=1.5pt, topsep=2pt, label={\color{ink}\textbullet}}
+\setlist[enumerate]{leftmargin=16pt, itemsep=1.5pt, topsep=2pt, label={\arabic*.}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{lightgray}Cas pratique Cadens · Acme Quincaillerie}
+\fancyfoot[R]{\footnotesize\color{lightgray}\thepage}
+
+% ---------------------------------------------------------------- composants
+\newtcolorbox{callout}[1][]{enhanced, colback=callout, colframe=callout, boxrule=0pt, arc=4pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, before skip=6pt, after skip=6pt, before upper=\raggedright, #1}
+\newtcolorbox{calloutblue}{enhanced, colback=bluebg, colframe=bluebg, boxrule=0pt, arc=4pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, before skip=6pt, after skip=6pt}
+\newtcolorbox{calloutyellow}{enhanced, colback=yellowbg, colframe=yellowbg, boxrule=0pt, arc=4pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt, before skip=6pt, after skip=6pt}
+\newcommand{\muted}[1]{{\color{gray}#1}}
+\newcommand{\sap}[1]{{\ttfamily\color{gray}#1}}
+\newcommand{\code}[1]{\colorbox{callout}{\ttfamily\small #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\thead}[1]{\cellcolor{thead}\fontseries{sb}\selectfont #1}
+\renewcommand{\arraystretch}{1.28}
+\arrayrulecolor{rule}
+
+% icône de page : l'écrou et le boulon (🔩) du sujet, redessiné depuis le SVG Twemoji
+\newcommand{\pageicon}{%
+\begin{tikzpicture}[yscale=-1, scale=1.15]
+  \fill[fill={rgb,255:red,136;green,153;blue,166}] svg "M35.354 30.646L10 5.293 5.293 10l25.354 25.354c.061.061.613.591 1.391.591.475 0 .93-.204 1.316-.591l2-2c.543-.544.993-1.714 0-2.708z";
+  \fill[fill={rgb,255:red,102;green,117;blue,127}] svg "M30 35c-.104 0-.211-.017-.316-.052-.523-.174-.807-.74-.632-1.265l2-6c.175-.523.735-.808 1.265-.632.523.174.807.74.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-3-3c-.104 0-.211-.017-.316-.052-.523-.174-.807-.74-.632-1.265l2-6c.174-.523.737-.809 1.265-.632.523.174.807.74.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-3-3c-.104 0-.211-.017-.316-.052-.523-.174-.807-.74-.632-1.265l2-6c.175-.523.735-.808 1.265-.632.523.174.807.74.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-3-3c-.104 0-.211-.017-.316-.052-.523-.174-.807-.74-.632-1.265l2-6c.174-.523.737-.809 1.265-.632.523.175.807.741.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-5-5c-.104 0-.211-.017-.316-.052-.524-.174-.807-.74-.632-1.265l2-6c.175-.524.74-.808 1.265-.632.524.175.807.741.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-3-3c-.104 0-.211-.017-.316-.052-.524-.175-.807-.741-.632-1.265l2-6c.174-.523.739-.81 1.265-.632.524.175.807.741.632 1.265l-2 6c-.14.419-.53.684-.949.684zm-3-3c-.104 0-.211-.017-.316-.052-.524-.175-.807-.741-.632-1.265l2-6c.175-.523.74-.808 1.265-.632.524.175.807.741.632 1.265l-2 6c-.14.419-.53.684-.949.684z";
+  \fill[fill={rgb,255:red,204;green,214;blue,221}] svg "M13 25s-1-1 0-2l10-10s1-1 2 0l3 3s1 1 0 2L18 28s-1 1-2 0l-3-3z";
+  \fill[fill={rgb,255:red,136;green,153;blue,166}] svg "M13 23c-1 1 0 2 0 2l3 3c1 1 2 0 2 0l2-2-5-5-2 2z";
+  \fill[fill={rgb,255:red,225;green,232;blue,237}] svg "M28 18c1-1 0-2 0-2l-3-3c-1-1-2 0-2 0l-2 2 5 5 2-2z";
+  \fill[fill={rgb,255:red,204;green,214;blue,221}] svg "M1 13s-1-1 0-2L11 1s1-1 2 0l3 3s1 1 0 2L6 16s-1 1-2 0l-3-3z";
+  \fill[fill={rgb,255:red,136;green,153;blue,166}] svg "M1 11c-1 1 0 2 0 2l3 3c1 1 2 0 2 0l2-2-5-5-2 2z";
+  \fill[fill={rgb,255:red,225;green,232;blue,237}] svg "M16 6c1-1 0-2 0-2l-3-3c-1-1-2 0-2 0L9 3l5 5 2-2z";
+\end{tikzpicture}}
+
+\begin{document}
+
+% =====================================================================
+\pageicon\par\vspace{6pt}
+{\fontsize{28}{32}\selectfont\bfseries Cas pratique Cadens : Acme Quincaillerie\par}
+\vspace{4pt}
+{\large\color{gray} Dossier de réponse — des devis en moins d'une heure, sans déposséder les commerciaux\par}
+\vspace{8pt}
+
+\begin{callout}
+\textbf{En bref.} Une demande de devis, d'où qu'elle vienne (email, WhatsApp, SMS, téléphone), arrive dans un seul flux n8n. Un agent LangGraph la lit, retrouve les articles dans le catalogue SAP des 3 fournisseurs et dans l'historique du client, choisit le fournisseur et propose un prix expliqué ligne par ligne. Le commercial valide ou corrige en un clic, Marc valide quand la règle l'exige, et c'est le commercial qui envoie le devis à son client.
+
+\smallskip
+\textbf{Le prototype tourne :} \href{https://cadens.valanotech.com}{cadens.valanotech.com} (interface de validation) · workflow n8n \href{https://n8n.valanotech.com/workflow/ipZtLH4rHDpqELoE}{ipZtLH4rHDpqELoE} · code et mesure dans le dépôt \code{cadens-quote}. Identifiants de l'interface et de n8n en annexe technique.
+\end{callout}
+
+\section{Ce que disent déjà les données d'Acme}
+Sur les 60 devis récents (échantillon petit, ces chiffres orientent, ils ne prouvent rien) :
+\begin{itemize}
+  \item \textbf{WhatsApp est le canal qui fuit.} 1 devis gagné sur 14 arrivés par WhatsApp (7\,\%), contre 57\,\% par SMS et 62\,\% par téléphone.
+  \item \textbf{Le délai coûte.} Au-delà de 24\,h de réponse, le taux de gain tombe à 38\,\%, contre environ 50\,\% en dessous.
+  \item \textbf{Ce n'est pas le prix qui fait perdre.} Marge médiane de 28,6\,\% sur les devis gagnés, 26,5\,\% sur les perdus : brader n'est pas la réponse, répondre vite et de façon cohérente l'est.
+  \item \textbf{« Une boîte » n'est pas une unité stable.} Pour 24 produits sur 224, les fournisseurs ne vendent pas le même conditionnement (boîte de 100 ou de 200) : il faut comparer les prix à la pièce.
+\end{itemize}
+
+% =====================================================================
+\section{1. Parcours utilisateur}
+
+\subsection{Le client final}
+Il ne change rien : il écrit à son commercial ou à contact@, par le canal qu'il préfère. Il reçoit sa réponse \textbf{de son commercial}, depuis la boîte de celui-ci, en général en moins d'une heure ouvrée. Si sa demande est trop floue, il reçoit une question précise plutôt qu'un silence (« vis bois 6x80 ou 6x100 ? quelle quantité ? »).
+
+\subsection{Le commercial}
+\begin{enumerate}
+  \item Il \textbf{transfère} la demande : un appui sur « Transférer » vers le numéro WhatsApp Acme, ou une règle de transfert automatique de sa boîte mail. Les SMS passent par une passerelle, le téléphone par une saisie rapide.
+  \item Deux minutes plus tard, il reçoit un email : le brouillon de réponse, les lignes avec la référence SAP, le fournisseur choisi et pourquoi, la disponibilité, le prix expliqué, et ce qui reste à demander au client.
+  \item Il \textbf{valide en un clic}, ou corrige une marge, une quantité ou un article (le prix est recalculé), depuis l'interface web ou depuis le formulaire n8n du mail.
+  \item Il reçoit le devis validé et \textbf{l'envoie lui-même}. Il garde la relation.
+\end{enumerate}
+
+\subsection{Marc}
+Il n'est sollicité que quand la règle l'impose : marge sous 15\,\%, montant au-dessus de 5\,000\,€\,HT, ou demande d'alignement sur un concurrent. Il reçoit un email avec deux boutons, Approuver ou Refuser, et le lien vers le calcul complet. \textbf{Aucun devis ne peut descendre sous 10\,\% de marge} sans sa décision explicite : le moteur de prix bloque, ce n'est pas une consigne.
+
+% =====================================================================
+\section{2. Périmètre de la V1}
+
+\subsection{Ce que je livre en premier}
+\begin{itemize}
+  \item La \textbf{captation de tous les canaux écrits} dans un seul flux (un compte par canal, pas un par commercial) et une saisie manuelle pour le téléphone.
+  \item L'\textbf{extraction des lignes} : produit, dimensions, matière, quantité en boîtes ou en pièces, urgence, « comme la dernière fois », concurrent cité.
+  \item Le \textbf{rapprochement avec le catalogue} des 3 fournisseurs et le choix du fournisseur selon la règle d'Acme (le moins cher en stock, sinon le plus rapide, la marque imposée pour les clients qui y tiennent).
+  \item Un \textbf{prix proposé et expliqué}, avec les garde-fous de Marc.
+  \item Une \textbf{validation humaine systématique} avant envoi, et un devis \textbf{prêt pour SAP} (JSON) pour l'intégrateur.
+  \item Le \textbf{suivi du coût IA}, appel par appel.
+\end{itemize}
+
+\subsection{Ce que je ne fais pas, et pourquoi}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} L}
+\toprule
+\thead{Exclu de la V1} & \thead{Raison} \\
+\midrule
+Envoi automatique au client & Les commerciaux tiennent à leur relation et la confiance se gagne. On mesure d'abord le taux de devis validés sans retouche ; on automatise une famille de produits quand il dépasse 90\,\%. \\
+Écriture dans SAP & Renvoyée à l'intégrateur. Je livre le format d'échange, pas l'écriture. \\
+OCR des photos et lecture des pièces jointes & Utile mais coûteux à fiabiliser. En V1, le texte de la pièce jointe est transmis tel quel ; l'OCR (Claude vision) vient en V2. \\
+Transcription des appels & La saisie manuelle couvre le besoin ; une note vocale WhatsApp déjà transcrite est traitée comme du texte. \\
+Prix « optimisé » par apprentissage & 60 devis ne suffisent pas pour un modèle honnête. La V1 applique une politique explicite ancrée sur l'historique et journalise chaque décision pour qu'une V2 apprenne sur des données propres. \\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{3. Architecture sur la plateforme Cadens}
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=5pt]}, node distance=4mm and 7mm,
+  box/.style={draw=rule, fill=white, rounded corners=3pt, minimum height=7mm, inner sep=4pt, align=center, text width=2.55cm},
+  ch/.style={box, text width=2.2cm, fill=thead},
+  hum/.style={box, fill=yellowbg, draw=yellowbg},
+  db/.style={box, fill=bluebg, draw=bluebg},
+  ia/.style={box, draw=amber, text=ink},
+  grp/.style={draw=rule, rounded corners=6pt, inner sep=6pt, fill=callout},
+  lab/.style={font=\scriptsize\fontseries{sb}\selectfont, text=gray, anchor=south west}
+]
+  % canaux
+  \node[ch] (gm) {Gmail central};
+  \node[ch, below=of gm] (wa) {WhatsApp central};
+  \node[ch, below=of wa] (sms) {Webhook SMS};
+  \node[ch, below=of sms] (man) {Saisie manuelle};
+  \node[box, right=8mm of $(wa)!0.5!(sms)$] (norm) {Normalisation\\[-1pt]\muted{\scriptsize même format}};
+  % agent
+  \node[box, right=8mm of norm, yshift=14mm] (cache) {Mémoire\\[-1pt]\muted{\scriptsize déjà vu ?}};
+  \node[box, below=of cache] (rules) {Lecture par règles};
+  \node[ia, below=of rules] (llm) {Lecture par l'IA\\[-1pt]\muted{\scriptsize si doute}};
+  \node[box, right=of cache] (cat) {Catalogue + historique};
+  \node[box, below=of cat] (sup) {Fournisseur};
+  \node[box, below=of sup] (price) {Prix expliqué\\[-1pt]\muted{\scriptsize règles Acme}};
+  % humains
+  \node[hum, right=9mm of sup] (rep) {Commercial\\[-1pt]\muted{\scriptsize valide / corrige}};
+  \node[hum, below=of rep] (marc) {Marc\\[-1pt]\muted{\scriptsize si requis}};
+  \node[box, above=of rep] (out) {Devis au commercial, qui l'envoie};
+  % données
+  \node[db, below=10mm of llm, text width=3.6cm] (pg) {Supabase multi-clients\\[-1pt]\muted{\scriptsize catalogue, historique, runs, caches}};
+  \node[db, right=of pg, text width=2.6cm] (sapnode) {SAP Acme\\[-1pt]\muted{\scriptsize lecture}};
+
+  \begin{scope}[on background layer]
+    \node[grp, fit=(gm)(man)(norm)] (g1) {};
+    \node[grp, fit=(cache)(llm)(cat)(price)] (g2) {};
+    \node[grp, fit=(out)(rep)(marc)] (g3) {};
+  \end{scope}
+  \node[lab] at (g1.north west) {Connecteurs · n8n};
+  \node[lab] at (g2.north west) {Agent devis · LangGraph};
+  \node[lab] at (g3.north west) {Validation humaine};
+
+  \foreach \n in {gm,wa,sms,man} \draw[->, gray] (\n.east) -- (norm.west);
+  \draw[->, gray] (norm.east) -- (cache.west);
+  \draw[->, gray] (cache) -- (rules); \draw[->, gray] (rules) -- (llm);
+  \draw[->, gray] (cache.east) -- (cat.west);
+  \draw[->, gray] (llm.east) -- ++(3mm,0) |- (cat.west);
+  \draw[->, gray] (cat) -- (sup); \draw[->, gray] (sup) -- (price);
+  \draw[->, gray] (price.east) -- ++(3mm,0) |- (rep.west);
+  \draw[->, gray] (rep) -- (marc);
+  \draw[->, gray] (rep) -- (out);
+  \draw[->, gray] (marc.east) -- ++(3mm,0) |- (out.east);
+  \draw[gray, dashed] (pg.north) -- (llm.south);
+  \draw[->, gray, dashed] (sapnode.north) -- ++(0,6mm) -| (cat.south east);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Ce qui correspond à chaque brique Cadens}
+\begin{itemize}
+  \item \textbf{Moteur de workflows (Inngest).} n8n tient ce rôle dans le prototype : un déclencheur par canal, l'attente de validation (jusqu'à 3 jours), les reprises sur erreur et la visibilité de chaque exécution. Sur Cadens, chaque étape devient une étape Inngest et l'attente un \code{step.waitForEvent("quote.decision")}.
+  \item \textbf{Agent factory (Mastra).} Le graphe LangGraph.js est écrit pour se porter en workflow Mastra : 13 nœuds qui sont des fonctions sur un état typé, et la suspension \code{interrupt()} correspond à \code{suspend()/resume()}. Un seul nœud est « agentique », la lecture par l'IA. Le reste est du code déterministe, testé, et c'est voulu.
+  \item \textbf{Connector factory.} Un compte par canal : Gmail ou Outlook (boîte centrale qui reçoit les transferts), WhatsApp Business (un numéro), une passerelle SMS, et un connecteur \textbf{SAP en lecture} (catalogue, prix d'achat et historique en synchro nocturne, stock interrogé à la demande).
+  \item \textbf{Données.} Base Supabase partagée : chaque table porte un \code{tenant\_id} protégé par des politiques RLS. Les règles de prix sont stockées par client de la plateforme : chaque négociant a sa politique, le code reste le même.
+\end{itemize}
+
+\subsection{Coût, sécurité, multi-clients}
+\begin{itemize}
+  \item \textbf{Coût.} 0 appel IA quand la mémoire ou les règles suffisent, sinon un appel Claude Haiku. Mesuré en production : \textbf{0,0003\,\$ par appel en moyenne}, 0,0050\,\$ pour 15 appels. Les embeddings tournent en local, gratuitement, et les données ne sortent pas.
+  \item \textbf{Sécurité.} API protégée par clé, interface par mot de passe, HTTPS. L'IA ne voit que le texte de la demande, jamais un prix d'achat. Aucune action irréversible sans humain.
+  \item \textbf{Multi-clients.} Rien n'est spécifique à Acme dans le code : catalogue, règles et canaux sont des données propres à chaque client.
+\end{itemize}
+
+% =====================================================================
+\section{4. Les 5 plus gros challenges, classés}
+\begin{enumerate}
+  \item \textbf{Capter toutes les demandes sans déposséder les commerciaux} \muted{(humain)}. Si WhatsApp reste dans les téléphones personnels, le reste ne sert à rien. C'est le premier risque d'échec.
+  \item \textbf{Relier une demande floue au bon article parmi 3 catalogues} \muted{(technique)} : libellés différents, conditionnements différents, « comme la dernière fois », « la même en inox ».
+  \item \textbf{Passer du prix « au feeling » à une politique explicable sans braquer personne} \muted{(produit et humain)}. Marc veut du contrôle, les commerciaux leur latitude.
+  \item \textbf{Une validation plus rapide que de faire soi-même} \muted{(produit)}. Si valider prend cinq minutes et demande de tout revérifier, l'outil sera contourné. L'explication de chaque choix et le signalement des doutes sont la clé.
+  \item \textbf{SAP et la fraîcheur des données} \muted{(technique)}. Stock et prix d'achat bougent, la lecture SAP passe d'abord par export, l'écriture viendra plus tard. Un devis faux sur la disponibilité coûte plus cher qu'un devis lent.
+\end{enumerate}
+
+% =====================================================================
+\section{5. Zoom sur 3 challenges}
+
+\subsection{5.1 Relier la demande au catalogue (challenge 2) — c'est le prototype}
+\textbf{Solution.} Trois étages, du moins cher au plus cher :
+\begin{enumerate}
+  \item Un \textbf{lecteur par règles} qui connaît le vocabulaire du métier (M8x30, CHC = DIN 912, A2 = inox, « bt », « une trentaine », « de chaque », « pour jeudi ») et s'auto-contrôle : un nombre du message que les règles n'ont pas utilisé, ou deux produits sur une même ligne, signalent qu'elles ont manqué quelque chose.
+  \item \textbf{Claude Haiku seulement en cas de doute}, en sortie structurée. Le dictionnaire garde le dernier mot sur le vocabulaire, l'IA traite la structure et les quantités.
+  \item Une \textbf{recherche hybride} dans le catalogue : filtres exacts sur les attributs, relâchement progressif, puis classement vectoriel, trigram et lexical. Les 3 fournisseurs sont regroupés en « produits équivalents » et comparés \textbf{à la pièce}.
+\end{enumerate}
+L'historique résout « comme la dernière fois » (DEM-02 retrouve \sap{SAP-101845} chez QUINCAPRO, la marque du client). Une mémoire à trois niveaux réutilise ce qu'un humain a déjà validé.
+
+\textbf{Mesure honnête} \muted{(vérité terrain écrite à la main, script \code{pnpm eval})} :
+
+\begin{tabularx}{\linewidth}{L >{\centering\arraybackslash}p{2.6cm} >{\centering\arraybackslash}p{3.4cm}}
+\toprule
+\thead{Jeu de demandes} & \thead{Règles seules} & \thead{Règles + IA} \\
+\midrule
+Les 10 demandes du sujet \muted{(lecteur mis au point dessus)} & 10/10 & 10/10 · 4 appels IA \\
+Contrôle n°1, 10 demandes inédites \muted{(a servi à corriger une fois)} & 2/10 & 10/10 · 9 appels \\
+Contrôle n°2, 6 demandes inédites \muted{(jamais utilisé pour ajuster)} & 1/6 & 6/6 · 6 appels \\
+Mêmes demandes après validation, puis reformulations & — & 13/13 servies par la mémoire, 0 appel \\
+\bottomrule
+\end{tabularx}
+
+La précision des rapprochements est de 100\,\% partout : le système \textbf{préfère ne rien proposer que se tromper}. Les demandes vagues (DEM-04, DEM-08, « même commande que la dernière fois ») partent en clarification au lieu d'être chiffrées.
+
+\begin{calloutyellow}
+\textbf{Limites.} Jeux petits et vérités terrain écrites par moi (biais d'auteur). Les règles seules généralisent mal, d'où l'appel à l'IA sur la plupart des demandes nouvelles (environ 3\,s et 0,0003\,\$ chacune). Le prix n'a pas de vérité terrain : je vérifie le respect des règles, pas que ce soit le « bon » prix. Un produit absent du catalogue (vis de terrasse en inox) ne peut pas être inventé : le système le signale.
+\end{calloutyellow}
+
+\subsection{5.2 Le prix : de la politique, pas de la magie (challenge 3)}
+\textbf{Solution.} Un calcul déterministe dont chaque point est traçable :
+\begin{enumerate}
+  \item \textbf{Ancre} : la médiane des marges des devis \emph{gagnés} du client, sinon de son segment, sinon 30\,\%.
+  \item \textbf{Ajustements} des règles d'Acme : −3 ou −5\,pts de volume, +3 à +5\,pts d'urgence, −2\,pts pour un client « très sensible au prix ».
+  \item \textbf{Alignement concurrent} calculé, jamais sous 10\,\%, toujours soumis à Marc.
+  \item \textbf{Prix arrondi au centime supérieur} : un test a montré qu'un arrondi classique faisait passer une marge de 10,00\,\% à 9,9991\,\%, sous le plancher.
+\end{enumerate}
+« Même tarif que d'habitude » reprend la marge du dernier devis du même produit ; sans précédent (DEM-09), le système \textbf{le dit} au lieu d'inventer. Le commercial voit, pour chaque ligne, « pourquoi ce prix et ce fournisseur ».
+
+\textbf{Hypothèse à valider avec Marc.} Les règles parlent de marge « sur le prix d'achat », l'historique la calcule sur le prix de vente : (PV − PA) / PV. J'ai suivi l'historique. Les seuils sont paramétrables.
+
+\textbf{Limites.} La politique reproduit le passé, biais compris. La V2 mesurera le taux de gain par niveau de marge et par segment, sur les décisions journalisées.
+
+\subsection{5.3 Capter sans déposséder (challenge 1)}
+\textbf{Solution.} Un compte par canal (boîte centrale, numéro WhatsApp central) plutôt que six téléphones personnels connectés : moins de risques RGPD et un seul point de maintenance. Le commercial \textbf{transfère}, puis \textbf{valide et envoie lui-même} : son nom reste sur la réponse et il voit ses demandes plus vite. n8n rend chaque exécution visible ; si un module tombe, on voit lequel et une alerte part avec le lien direct. Brancher un nouveau canal, c'est un déclencheur et un nœud de normalisation.
+
+\textbf{Limites.} Le transfert reste un geste humain qu'un commercial pressé peut oublier. Je suivrais le taux de capture (demandes captées contre devis saisis dans SAP hors outil) et j'en ferais un rituel d'équipe avec Marc le premier mois. La politique WhatsApp Business et l'information des clients sont à cadrer. Le téléphone reste en saisie manuelle.
+
+\subsection*{Hypothèses retenues}
+\begin{itemize}
+  \item « Moins d'une heure ouvrée » se mesure de la réception à la validation par le commercial.
+  \item Stock et délais fournisseurs sont exprimés en conditionnements et en jours ouvrés.
+  \item Une « boîte » demandée sans précision est le conditionnement habituel du client, sinon le plus petit ; c'est toujours signalé.
+  \item Devis valable 30 jours, 60 jours pour les collectivités. Lecture SAP par export nocturne en V1.
+\end{itemize}
+
+% =====================================================================
+\clearpage
+\section{Annexe technique — le prototype}
+
+\begin{callout}
+\textbf{Accès.} Interface : \href{https://cadens.valanotech.com}{cadens.valanotech.com} · Workflow n8n : \href{https://n8n.valanotech.com/workflow/ipZtLH4rHDpqELoE}{ipZtLH4rHDpqELoE} · Code : dépôt \code{cadens-quote} (README, mesure \code{pnpm eval}, test de bout en bout \code{pnpm e2e}).
+
+\smallskip
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{Interface web} \muted{(authentification HTTP Basic)}\\
+Adresse : \href{https://cadens.valanotech.com}{cadens.valanotech.com}\\
+Identifiant : \texttt{acme} \muted{(au choix)}\\
+Mot de passe : \texttt{9a08c88b6caa}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\textbf{n8n} \muted{(workflow et exécutions)}\\
+Adresse : \href{https://n8n.valanotech.com/}{n8n.valanotech.com}\\
+Identifiant : \texttt{valanotechadmn@gmail.com}\\
+Mot de passe : \texttt{f6mRHxf3X\%Zt+mmq}
+\end{minipage}
+
+\smallskip
+\muted{Accès prêté pour l'évaluation : merci de ne rien modifier. Les exécutions de test sont visibles dans l'onglet « Executions » du workflow.}
+\end{callout}
+
+\subsection{Stack}
+TypeScript · Next.js 15 (API et interface) · LangGraph.js (checkpointer Postgres, \code{interrupt()} pour la validation humaine) · Postgres 17 + pgvector + pg\_trgm, migrations Drizzle compatibles Supabase, RLS par \code{tenant\_id} · Claude Haiku 5.5 en sortie structurée, repli Sonnet 5.5 · embeddings locaux \code{multilingual-e5-small} · n8n pour les canaux et la validation native · Docker derrière Traefik, HTTPS Let's Encrypt.
+
+\subsection{Le chemin d'une demande (graphe LangGraph)}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm} >{\centering\arraybackslash}p{1.2cm} L}
+\toprule
+\thead{Étape} & \thead{IA} & \thead{Rôle} \\
+\midrule
+Lecture du message & — & Identifie le client (raison sociale, email, téléphone, mention dans le texte) et le commercial \\
+Demande déjà vue ? & — & Texte identique, ou demande proche du même client déjà validée : la lecture est réutilisée ; prix et stock toujours recalculés \\
+Lecture automatique & — & Règles métier et contrôle de couverture, confiance par ligne \\
+Lecture par l'IA & \textcolor{amber}{oui} & Seulement si la lecture automatique doute \\
+Historique du client & — & « Comme la dernière fois », « même tarif », « la même en inox » \\
+Recherche dans le catalogue & — & Recherche hybride, 224 produits équivalents sur 426 références \\
+Choix du fournisseur & — & Le moins cher à la pièce en stock, sinon le plus rapide, marque imposée \\
+Calcul du prix & — & Ancre historique, volume, urgence, sensibilité, concurrent \\
+Règles Acme & — & Plancher 10\,\%, validation de Marc, points à clarifier \\
+Réponse préparée & — & Brouillon que le commercial enverra lui-même \\
+Validation du commercial & humain & \code{interrupt()} : valider, corriger (recalcul) ou refuser \\
+Validation de Marc & humain & Gmail « send and wait » dans n8n \\
+Devis enregistré & — & JSON prêt pour SAP, la lecture validée est mémorisée \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\subsection{Le graphe complet de l'agent LangGraph}
+\begin{minipage}{\linewidth}
+Reproduction fidèle de \code{src/graph/graph.ts} : 13 nœuds, les arêtes pleines sont fixes, les arêtes pointillées sont conditionnelles. Le losange représente la fonction de routage \code{routeHistory}, partagée par trois nœuds, qui envoie vers l'historique du client quand la demande y fait référence (« comme la dernière fois », « même tarif »).
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=5pt]},
+  n/.style={draw=rule, fill=white, rounded corners=4pt, minimum width=4.6cm, minimum height=9.5mm, align=center, inner sep=3pt},
+  ia/.style={n, draw=amber, line width=0.8pt},
+  hu/.style={n, fill=yellowbg, draw=yellowbg},
+  term/.style={draw=rule, fill=thead, rounded corners=8pt, minimum width=1.8cm, minimum height=6mm, font=\scriptsize\ttfamily},
+  route/.style={diamond, draw=gray, fill=white, aspect=2.6, inner sep=1.5pt, font=\scriptsize\ttfamily},
+  fix/.style={->, draw=gray},
+  cond/.style={->, draw=gray, dashed},
+  lbl/.style={font=\scriptsize, text=gray, fill=white, inner sep=1.5pt},
+]
+\newcommand{\gnode}[2]{{\ttfamily\scriptsize\color{gray}#1}\\[-1pt]#2}
+\def\dy{1.32}
+\node[term] (start) at (0,0) {START};
+\node[n] (ingest) at (0,-1*\dy) {\gnode{ingest\_normalize}{Lecture du message, client, commercial}};
+\node[n] (cache) at (0,-2*\dy) {\gnode{cache\_lookup}{Demande déjà vue ? (mémoire L1/L2)}};
+\node[n] (parse) at (0,-3.2*\dy) {\gnode{parse\_rules}{Lecture par règles + couverture}};
+\node[ia] (llm) at (5.6,-3.2*\dy) {\gnode{extract\_llm}{Lecture par l'IA (Claude Haiku)}};
+\node[route] (rh) at (0,-4.35*\dy) {routeHistory};
+\node[n] (hist) at (5.6,-5.25*\dy) {\gnode{resolve\_history}{Historique du client}};
+\node[n] (cat) at (0,-6.15*\dy) {\gnode{catalog\_rag}{Recherche hybride dans le catalogue}};
+\node[n] (sup) at (0,-7.15*\dy) {\gnode{select\_supplier}{Choix du fournisseur, quantités}};
+\node[n] (price) at (0,-8.15*\dy) {\gnode{pricing}{Calcul du prix expliqué}};
+\node[n] (pol) at (0,-9.15*\dy) {\gnode{policy\_route}{Règles Acme : plancher, Marc, clarification}};
+\node[n] (draft) at (0,-10.15*\dy) {\gnode{draft\_quote}{Réponse préparée pour le client}};
+\node[hu] (human) at (0,-11.35*\dy) {\gnode{human\_review}{Validation du commercial (interrupt)}};
+\node[hu] (marc) at (5.6,-12.45*\dy) {\gnode{manager\_review}{Validation de Marc (interrupt)}};
+\node[n] (fin) at (0,-13.55*\dy) {\gnode{finalize}{Devis enregistré, JSON SAP, mémoire}};
+\node[term] (end) at (0,-14.6*\dy) {END};
+
+\draw[fix] (start) -- (ingest);
+\draw[fix] (ingest) -- (cache);
+\draw[cond] (cache) -- node[lbl, right] {pas en mémoire} (parse);
+\draw[cond] (cache.west) -- ++(-0.9,0) |- node[lbl, pos=0.25, left] {déjà vue} (rh.west);
+\draw[cond] (parse) -- node[lbl, above] {confiance < 0,9} (llm);
+\draw[cond] (parse) -- node[lbl, right] {confiant} (rh);
+\draw[cond] (llm.south) |- (rh.east);
+\draw[cond] (rh.south east) |- node[lbl, pos=0.75, above] {référence à l'historique} (hist.west);
+\draw[cond] (rh) -- node[lbl, right] {sinon} (cat);
+\draw[fix] (hist.south) |- (cat.east);
+\draw[fix] (cat) -- (sup);
+\draw[fix] (sup) -- (price);
+\draw[fix] (price) -- (pol);
+\draw[fix] (pol) -- (draft);
+\draw[fix] (draft) -- (human);
+\draw[cond] (human.west) -- ++(-0.9,0) |- node[lbl, pos=0.25, left] {corriger} (price.west);
+\draw[cond] (human.east) -| node[lbl, pos=0.25, above] {valider, Marc requis} (marc.north);
+\draw[cond] (human) -- node[lbl, right] {valider / refuser} (fin);
+\draw[fix] (marc.south) |- (fin.east);
+\draw[fix] (fin) -- (end);
+
+% légende
+\node[anchor=north west, font=\scriptsize, text=gray, align=left] at (3.35,-7.0*\dy) {%
+\tikz{\draw[gray,->] (0,0)--(0.6,0);} arête fixe\\[2pt]
+\tikz{\draw[gray,->,dashed] (0,0)--(0.6,0);} arête conditionnelle\\[2pt]
+\tikz{\node[draw=amber, line width=0.8pt, rounded corners=2pt, minimum width=0.6cm, minimum height=3mm]{};} seul appel à l'IA\\[2pt]
+\tikz{\node[fill=yellowbg, rounded corners=2pt, minimum width=0.6cm, minimum height=3mm]{};} pause pour un humain};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\subsection{Le workflow n8n}
+Quatre déclencheurs (Gmail, WhatsApp, webhook, chat de saisie) normalisés au même format ; un appel au service ; un email au commercial avec le lien de l'interface et le lien du formulaire ; une attente que le service réveille après la décision ; la validation de Marc par Gmail « send and wait » ; le devis final renvoyé au commercial. Le même workflow porte le formulaire de validation (décisions journalisées dans une Data Table) et une alerte sur erreur qui indique le nœud en échec.
+
+\subsection{L'interface de validation}
+Pour chaque demande : le \textbf{message brut}, le \textbf{client reconnu} et la raison, le \textbf{devis} présenté comme un bon (référence SAP, fournisseur, disponibilité, « pourquoi ce prix »), les points à clarifier, la réponse préparée et le \textbf{chemin suivi} dans le graphe avec l'entrée et la sortie de chaque étape. S'y ajoutent les pages Clients (historique, marge habituelle), Catalogue (comparaison des fournisseurs à la pièce) et \textbf{Coûts IA} (coût de chaque appel, total, par jour et par modèle).
+
+\subsection{Tests}
+\begin{itemize}
+  \item \textbf{16 tests unitaires} : prix (planchers, seuils de Marc, volumes, arrondi), lecteur par règles, choix du fournisseur.
+  \item \textbf{Mesure} sur les 10 demandes et deux jeux de contrôle (tableau 5.1).
+  \item \textbf{Test de bout en bout} \code{pnpm e2e} sur la production : une demande envoyée au webhook n8n est chiffrée par le service, validée par le commercial, n8n reprend son exécution et le devis final est produit ; un second scénario au-dessus de 5\,000\,€ s'arrête bien sur la validation de Marc.
+\end{itemize}
+
+% =====================================================================
+\section{Journal agentique}
+\begingroup\setlength{\parskip}{3pt}\linespread{1.12}\selectfont
+\textbf{Agent utilisé.} Claude Code (Claude Opus 5.5) comme agent de code unique : lecture du sujet, conception, code, workflows n8n par le serveur MCP, déploiement et mesure. Claude Haiku 5.5 est le modèle \emph{du produit}, pour la lecture des demandes.
+
+\textbf{Ce que j'ai confié.} La lecture du sujet (la page Notion sauvegardée était tronquée : l'agent a récupéré la section « Ce qu'on te demande » par l'API publique Notion, d'où le passage de Python à TypeScript), le schéma multi-clients, l'import SAP, le graphe, l'interface, les tests, la mesure, les workflows n8n et le déploiement.
+
+\textbf{Ce que j'ai vérifié moi-même.} La convention de marge recalculée sur l'historique ; les groupes de produits équivalents (au plus 3 fournisseurs, d'où la découverte des conditionnements différents) ; l'existence en catalogue de chaque réponse attendue avant toute exécution ; le parcours complet en production, dans un vrai navigateur.
+
+\textbf{Ce que j'ai dû corriger}, souvent trouvé par la mesure plutôt qu'à l'œil :
+\begin{enumerate}
+  \item \textbf{Mémoire par ligne} : « M12x60 et M12x80 » donnaient deux lignes avec la même clé ; au second passage, une ligne écrasait l'autre.
+  \item \textbf{Arrondi sous le plancher} : 9,9991\,\% au lieu de 10\,\%, trouvé par un test unitaire.
+  \item \textbf{Sur-apprentissage} : 10/10 sur les demandes du sujet mais 1/10 sur un jeu inédit écrit avant de l'exécuter, avec une confiance qui restait haute. J'ai corrigé le déclencheur de l'IA plutôt que les règles, puis écrit un second jeu de contrôle avant d'exécuter les corrections : 6/6.
+  \item \textbf{Erreurs de l'IA} : « vis agglo » classée en vis de bardage, déduction des tiges perdue, questions inutiles au client. Le dictionnaire a le dernier mot, les règles métier s'appliquent après l'IA, et seules les questions bloquantes partent chez le client.
+  \item \textbf{Mes propres erreurs} de vérité terrain (le Syndicat des Eaux est une collectivité, donc 60 jours), signalées dans les fichiers.
+\end{enumerate}
+
+\begin{calloutblue}
+\textbf{Leçon.} Le chiffre flatteur (10/10) était le moins informatif. Ce qui a fait progresser le système, c'est le jeu de contrôle écrit à l'aveugle et la règle de ne pas ajuster le code dessus.
+\end{calloutblue}
+\endgroup
+
+\end{document}

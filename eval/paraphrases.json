@@ -1,0 +1,8 @@
+[
+  { "id": "DEM-01-bis", "goldOf": "DEM-01", "sender": "achats@ets-moreau-indus.fr (Ets Moreau Industrie)", "channel": "Email contact@acme-quinca.fr",
+    "text": "Bonjour, pouvez-vous nous faire un devis pour : 20 boîtes vis CHC M8x30 inox A2, 10 bt écrous M8 inox, 10 bt rondelles M8 inox. Livraison sous 5 jours svp. Merci, le service achats" },
+  { "id": "DEM-09-bis", "goldOf": "DEM-09", "sender": "Bardage Concept", "channel": "Email direct — Julie Fontaine (COM-04)",
+    "text": "Julie, pour le chantier Gerland : 30 bt autoforeuses 5,5x38 + 15 bt 6,3x25, 50 cartouches MS polymère gris. Même prix que d'habitude merci." },
+  { "id": "DEM-02-ter", "goldOf": "DEM-02", "sender": "+33 6 xx xx xx 41 (Charpentes Lambert)", "channel": "WhatsApp — Hery Rakoto (COM-01)",
+    "text": "salut hery comme la derniere fois les vis bardage mais 12 boites cette fois. tu me fais le prix ? c pour jeudi", "qtyOverride": [12] }
+]

@@ -1,0 +1,294 @@
+{
+  "_doc": "Jeu de contrôle écrit APRÈS la mise au point du parseur et AVANT de l'exécuter : le pipeline n'a jamais été ajusté dessus. Mesure la généralisation.",
+  "requests": [
+    {
+      "id": "H-01",
+      "channel": "Email direct — Hery Rakoto (COM-01)",
+      "sender": "Constructions Vidal",
+      "receivedAt": "2026-11-24 09:00",
+      "attachment": null,
+      "text": "Bonjour, il me faudrait 3 boîtes de vis TH M10x50 zinguées et les écrous qui vont avec. Merci"
+    },
+    {
+      "id": "H-02",
+      "channel": "SMS — Karim Benali (COM-03)",
+      "sender": "Menuiserie Faure",
+      "receivedAt": "2026-11-24 09:10",
+      "attachment": null,
+      "text": "Salut, tu peux me mettre de côté 2 cartouches de silicone blanc et une mousse PU ? Je passe demain"
+    },
+    {
+      "id": "H-03",
+      "channel": "WhatsApp — Karim Benali (COM-03)",
+      "sender": "Rénovation Gauthier",
+      "receivedAt": "2026-11-24 09:20",
+      "attachment": null,
+      "text": "Devis svp : 100 chevilles 8x40 + 100 vis agglo 5x50"
+    },
+    {
+      "id": "H-04",
+      "channel": "Email contact@acme-quinca.fr",
+      "sender": "Mairie de Saint-Priest (fictive) — services techniques",
+      "receivedAt": "2026-11-24 09:30",
+      "attachment": null,
+      "text": "Bonjour, pour l'entretien des bâtiments : 20 paumelles 140 mm et 10 serrures à larder axe 40. Bon de commande à suivre. Devis valable 60 jours svp."
+    },
+    {
+      "id": "H-05",
+      "channel": "SMS — Thomas Girard (COM-05)",
+      "sender": "Syndicat des Eaux du Val (fictif)",
+      "receivedAt": "2026-11-24 09:40",
+      "attachment": null,
+      "text": "Thomas, besoin de forets béton SDS de 10 et 12, 5 de chaque. Urgent pour demain matin."
+    },
+    {
+      "id": "H-06",
+      "channel": "Email direct — Hery Rakoto (COM-01)",
+      "sender": "Toitures Perrin",
+      "receivedAt": "2026-11-24 09:50",
+      "attachment": null,
+      "text": "Re-bonjour, même commande que la dernière fois mais en double."
+    },
+    {
+      "id": "H-07",
+      "channel": "Email contact@acme-quinca.fr",
+      "sender": "Agencement Roux",
+      "receivedAt": "2026-11-24 10:00",
+      "attachment": null,
+      "text": "Pouvez-vous chiffrer 40 rondelles M16 inox et 40 écrous frein M16 inox ?"
+    },
+    {
+      "id": "H-08",
+      "channel": "Email direct — Sophie Morel (COM-02)",
+      "sender": "Métallerie Dupuis",
+      "receivedAt": "2026-11-24 10:10",
+      "attachment": null,
+      "text": "Bonjour Sophie, 6 boîtes de vis tête fraisée M8x50 inox, et 6 de M8x60. Chez Würth c'est 10% moins cher, faites un effort."
+    },
+    {
+      "id": "H-09",
+      "channel": "SMS — Hery Rakoto (COM-01)",
+      "sender": "06 xx xx xx 77 (numéro inconnu)",
+      "receivedAt": "2026-11-24 10:20",
+      "attachment": null,
+      "text": "salut c'est pour 2 boites d'autoperceuses 4.8x25"
+    },
+    {
+      "id": "H-10",
+      "channel": "Email direct — Thomas Girard (COM-05)",
+      "sender": "Lycée pro. Ampère (fictif)",
+      "receivedAt": "2026-11-24 10:30",
+      "attachment": null,
+      "text": "Bonjour, nous souhaitons un devis pour des équerres de fixation 60x60x40, quantité 300, et 50 charnières 80x80."
+    }
+  ],
+  "gold": {
+    "H-01": {
+      "client": "CLI-002",
+      "clarify": true,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "vis-metaux|din-933|d10|l50|zb"
+          ],
+          "qty": 3,
+          "unit": "pack"
+        },
+        {
+          "keys": [
+            "ecrous|din-934|d10|l|zb"
+          ],
+          "qty": null,
+          "unit": null,
+          "qtyAccept": [
+            null,
+            3
+          ]
+        }
+      ]
+    },
+    "H-02": {
+      "client": "CLI-011",
+      "clarify": false,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "mastics|mastic-silicone-neutre-blanc-310-ml"
+          ],
+          "qty": 2,
+          "unit": "pack"
+        },
+        {
+          "keys": [
+            "mousses|mousse-pu-pistolable-750-ml"
+          ],
+          "qty": 1,
+          "unit": "any"
+        }
+      ]
+    },
+    "H-03": {
+      "client": "CLI-018",
+      "clarify": false,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "chevilles-nylon|d8|l40"
+          ],
+          "qty": 100,
+          "unit": "any"
+        },
+        {
+          "keys": [
+            "vis-bois|d5|l50"
+          ],
+          "qty": 100,
+          "unit": "any"
+        }
+      ]
+    },
+    "H-04": {
+      "client": "CLI-005",
+      "clarify": false,
+      "competitor": false,
+      "validity": 60,
+      "lines": [
+        {
+          "keys": [
+            "divers|paumelle-140-mm-acier"
+          ],
+          "qty": 20,
+          "unit": "any"
+        },
+        {
+          "keys": [
+            "divers|serrure-a-larder-axe-40"
+          ],
+          "qty": 10,
+          "unit": "any"
+        }
+      ]
+    },
+    "H-05": {
+      "client": "CLI-015",
+      "clarify": false,
+      "competitor": false,
+      "validity": 60,
+      "lines": [
+        {
+          "keys": [
+            "forets-beton|d10"
+          ],
+          "qty": 5,
+          "unit": "any"
+        },
+        {
+          "keys": [
+            "forets-beton|d12"
+          ],
+          "qty": 5,
+          "unit": "any"
+        }
+      ],
+      "_note": "corrigé : le Syndicat des Eaux est une collectivité (60 j) — erreur dans ma première vérité terrain"
+    },
+    "H-06": {
+      "client": "CLI-019",
+      "clarify": true,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": null
+        }
+      ]
+    },
+    "H-07": {
+      "client": "CLI-009",
+      "clarify": false,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "rondelles|din-125|d16|l|a2"
+          ],
+          "qty": 40,
+          "unit": "any"
+        },
+        {
+          "keys": [
+            "ecrous|din-985|d16|l|a2"
+          ],
+          "qty": 40,
+          "unit": "any"
+        }
+      ]
+    },
+    "H-08": {
+      "client": "CLI-003",
+      "clarify": false,
+      "competitor": true,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "vis-metaux|din-7991|d8|l50|a2"
+          ],
+          "qty": 6,
+          "unit": "pack"
+        },
+        {
+          "keys": [
+            "vis-metaux|din-7991|d8|l60|a2"
+          ],
+          "qty": 6,
+          "unit": "pack"
+        }
+      ]
+    },
+    "H-09": {
+      "client": null,
+      "clarify": false,
+      "competitor": false,
+      "validity": 30,
+      "lines": [
+        {
+          "keys": [
+            "vis-bardage-autoforeuses|d4.8|l25"
+          ],
+          "qty": 2,
+          "unit": "pack"
+        }
+      ]
+    },
+    "H-10": {
+      "client": "CLI-020",
+      "clarify": false,
+      "competitor": false,
+      "validity": 60,
+      "lines": [
+        {
+          "keys": [
+            "divers|equerre-de-fixation-60x60x40"
+          ],
+          "qty": 300,
+          "unit": "any"
+        },
+        {
+          "keys": [
+            "divers|charniere-acier-80x80-zinguee"
+          ],
+          "qty": 50,
+          "unit": "any"
+        }
+      ]
+    }
+  }
+}
